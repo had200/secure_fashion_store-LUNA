@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8c9dc">
+  <title>SECURE FASHION — LUNA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #f7c4d8;
+      --pink-light: #fff0f5;
+      --pink-mid: #e99ab9;
+      --rose: #b84f78;
+      --deep: #71344e;
+      --ink: #553346;
+      --white: #fffafd;
+      --line: rgba(151, 66, 101, .17);
+      --shadow: 0 22px 60px rgba(151, 66, 101, .14);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(circle at 10% 5%, rgba(255,255,255,.95), transparent 26rem),
+        radial-gradient(circle at 90% 25%, rgba(255,255,255,.55), transparent 25rem),
+        linear-gradient(145deg, #f9d5e3, #f4b8d0 48%, #fbe3ed);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px clamp(18px, 5vw, 72px);
+      background: rgba(255, 246, 250, .76);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.7);
+    }
+    .brand { font-family: "Playfair Display", serif; letter-spacing: .12em; font-size: 1rem; color: var(--deep); }
+    nav { display: flex; gap: 22px; flex-wrap: wrap; font-size: .82rem; color: #89536a; }
+    nav a:hover { color: var(--rose); }
+    .hero {
+      min-height: 83vh; display: grid; place-items: center; text-align: center;
+      padding: 90px 20px 100px; position: relative; isolation: isolate;
+    }
+    .hero-card {
+      max-width: 920px; padding: clamp(30px, 6vw, 72px);
+      border: 1px solid rgba(255,255,255,.82);
+      background: rgba(255, 250, 253, .46);
+      border-radius: 38px; box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      animation: rise .9s ease both;
+    }
+    .eyebrow { text-transform: uppercase; letter-spacing: .28em; font-size: .7rem; font-weight: 700; color: var(--rose); }
+    h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 600; }
+    h1 { font-size: clamp(3rem, 9vw, 7rem); line-height: .98; margin: 18px 0; color: var(--deep); }
+    .hero p { max-width: 620px; margin: 18px auto; line-height: 1.8; color: #805268; }
+    .hero .tagline { font-family: "Playfair Display", serif; font-size: clamp(1.15rem, 3vw, 1.65rem); color: var(--rose); }
+    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn {
+      padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: .85rem;
+      transition: transform .25s, box-shadow .25s, background .25s;
+      border: 1px solid rgba(184,79,120,.3);
+    }
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 12px 25px rgba(184,79,120,.2); }
+    .btn.primary { color: white; background: linear-gradient(135deg, #d978a0, #ad4e78); }
+    .btn.secondary { background: rgba(255,255,255,.58); color: var(--deep); }
+    .sparkle { position: absolute; color: rgba(255,255,255,.9); font-size: 2rem; animation: float 5s ease-in-out infinite; pointer-events: none; }
+    .s1 { left: 9%; top: 24%; } .s2 { right: 12%; top: 30%; animation-delay: -2s; font-size: 3rem; }
+    .s3 { left: 17%; bottom: 17%; animation-delay: -1s; } .s4 { right: 18%; bottom: 15%; animation-delay: -3s; }
+    .container { width: min(1120px, calc(100% - 36px)); margin: auto; }
+    section { padding: 78px 0; scroll-margin-top: 70px; }
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { font-size: clamp(2.1rem, 5vw, 3.4rem); color: var(--deep); margin: 10px 0; }
+    .section-head p { color: #87566d; line-height: 1.7; }
+    .glass {
+      background: rgba(255, 250, 253, .72); border: 1px solid rgba(255,255,255,.9);
+      border-radius: 28px; box-shadow: var(--shadow);
+    }
+    .about { padding: clamp(25px, 5vw, 48px); text-align: center; line-height: 1.9; }
+    .about strong { color: var(--rose); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .feature { padding: 28px; transition: transform .3s, box-shadow .3s; }
+    .feature:hover { transform: translateY(-7px) rotate(-.3deg); box-shadow: 0 25px 55px rgba(151,66,101,.2); }
+    .feature .icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 16px; background: #fbe0eb; font-size: 1.35rem; }
+    .feature h3 { color: var(--deep); font-size: 1.45rem; margin: 18px 0 8px; }
+    .feature ul { margin: 0; padding-left: 18px; color: #805268; line-height: 1.9; font-size: .93rem; }
+    .stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stack-item { text-align: center; padding: 20px 12px; background: rgba(255,250,253,.7); border: 1px solid white; border-radius: 18px; }
+    .stack-item b { display: block; color: var(--deep); margin-bottom: 5px; }
+    .stack-item span { color: #91657a; font-size: .84rem; }
+    .codebox { padding: 26px; overflow-x: auto; background: #60394d; color: #ffeaf2; border-radius: 22px; box-shadow: var(--shadow); line-height: 1.7; font-size: .88rem; }
+    code { font-family: Consolas, monospace; }
+    .security { padding: clamp(25px, 5vw, 44px); }
+    .security li { margin: 12px 0; line-height: 1.7; }
+    .note { padding: 18px 20px; border-left: 4px solid var(--rose); border-radius: 12px; background: #fde8f0; color: #77465d; line-height: 1.7; }
+    footer { text-align: center; padding: 45px 20px 55px; color: #89536a; }
+    footer strong { font-family: "Playfair Display", serif; color: var(--deep); letter-spacing: .12em; }
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-18px) rotate(12deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @media (max-width: 700px) {
+      nav { gap: 10px; font-size: .72rem; justify-content: flex-end; }
+      .grid, .stack { grid-template-columns: 1fr; }
+      .hero { min-height: 76vh; }
+      .s1 { left: 4%; } .s2 { right: 5%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">LUNA ♡</a>
+    <nav aria-label="Main navigation">
+      <a href="#about">About</a><a href="#features">Features</a><a href="#stack">Tech</a><a href="#setup">Setup</a><a href="#security">Security</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <span class="sparkle s1">✧</span><span class="sparkle s2">♡</span>
+      <span class="sparkle s3">✦</span><span class="sparkle s4">✧</span>
+      <div class="hero-card">
+        <div class="eyebrow">A new way to shop beautifully</div>
+        <h1>SECURE<br>FASHION</h1>
+        <div class="tagline">LUNA — style with peace of mind.</div>
+        <p>A fashion-store mobile application built with Flutter and FastAPI, bringing product experiences and security-conscious services together.</p>
+        <div class="actions">
+          <a class="btn primary" href="#features">Discover LUNA</a>
+          <a class="btn secondary" href="#setup">Get started ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">The story</div><h2>Pretty on the outside.<br>Thoughtful underneath.</h2></div>
+        <div class="glass about">
+          <p><strong>SECURE FASHION — LUNA</strong> is a Flutter fashion-store application connected to a Python FastAPI backend. It brings together product-related functionality, authentication and security-focused application services.</p>
+          <p>Because a lovely shopping experience should feel effortless — and the systems handling accounts, sessions and data should be treated with care.</p>
+          <em>“Your style deserves the spotlight. Your personal data deserves protection.”</em>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Inside the experience</div><h2>Made of style & substance</h2><p>A closer look at the app's visible structure and security mechanisms.</p></div>
+        <div class="grid">
+          <article class="glass feature"><div class="icon">🛍️</div><h3>Fashion app</h3><ul><li>Flutter mobile application</li><li>Product API integration</li><li>Authentication service</li><li>Local app preferences</li></ul></article>
+          <article class="glass feature"><div class="icon">🛡️</div><h3>Security & privacy</h3><ul><li>Secure token storage on the client</li><li>HTTPS backend communication</li><li>JWT-based authentication</li><li>Argon2id password hashing on the server</li><li>Session validation and revocation</li></ul></article>
+          <article class="glass feature"><div class="icon">🔔</div><h3>App services</h3><ul><li>Notification page and local notifications support</li><li>Privacy settings screen</li><li>Storage-related screen</li><li>SQLite support through Sqflite</li></ul></article>
+          <article class="glass feature"><div class="icon">⚙️</div><h3>Backend API</h3><ul><li>FastAPI application</li><li>MySQL database connectivity</li><li>Role-aware protected endpoints</li><li>Product search and protected product operations</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="stack">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">The toolkit</div><h2>Technology, tailored</h2></div>
+        <div class="stack">
+          <div class="stack-item"><b>Mobile</b><span>Flutter · Dart</span></div>
+          <div class="stack-item"><b>Backend</b><span>Python · FastAPI</span></div>
+          <div class="stack-item"><b>Database</b><span>MySQL</span></div>
+          <div class="stack-item"><b>Local storage</b><span>Sqflite · Secure Storage · Shared Preferences</span></div>
+          <div class="stack-item"><b>Authentication</b><span>JWT · Bearer tokens</span></div>
+          <div class="stack-item"><b>Protection</b><span>Argon2id · HTTPS / TLS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="setup">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Your first steps</div><h2>Get LUNA running</h2><p>Prepare the backend, then launch the Flutter app.</p></div>
+        <div class="codebox"><code>
+# 1. Clone the repository<br>
+git clone https://github.com/had200/secure_fashion_store.git<br>
+cd secure_fashion_store<br><br>
+# 2. Prepare the backend (Windows PowerShell)<br>
+cd api<br>
+python -m venv .venv<br>
+.\.venv\Scripts\Activate.ps1<br>
+pip install fastapi uvicorn pymysql pyjwt "pwdlib[argon2]" pydantic<br><br>
+# 3. Configure MySQL and your private JWT secret<br>
+$env:LUNA_JWT_SECRET = "your_long_random_secret"<br>
+.\start_https.ps1<br><br>
+# 4. In a second terminal, from the project root<br>
+flutter pub get<br>
+flutter run
+        </code></div>
+        <p class="note" style="margin-top:18px"><strong>Connection tip:</strong> Configure the app to reach the backend using the correct host and port for your emulator or physical device. The loopback address 127.0.0.1 on a phone points to the phone itself.</p>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Care behind the curtain</div><h2>Security is always in style</h2></div>
+        <div class="glass security">
+          <ul>
+            <li><strong>Password handling:</strong> the client performs SHA-256 processing before sending credentials; the server hashes the received value with Argon2id.</li>
+            <li><strong>Token-based authentication:</strong> the API issues signed JWT access tokens using HS256.</li>
+            <li><strong>Session tracking:</strong> token identifiers are stored with session records so sessions can be checked and revoked.</li>
+            <li><strong>Protected operations:</strong> administrator-only routes use role checks.</li>
+            <li><strong>HTTPS:</strong> the development server is configured to serve the API over HTTPS.</li>
+          </ul>
+          <p class="note"><strong>Before deployment:</strong> use a production TLS certificate, generate a unique random JWT secret, keep private keys and credentials out of Git, restrict CORS origins, and review the complete security configuration. Development certificates are not suitable for production.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SECURE FASHION — LUNA</strong>
+    <p>Where fashion meets thoughtful security.</p>
+    <div>♡ Stay stylish. Stay secure. ♡</div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
