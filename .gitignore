@@ -1,4 +1,25 @@
-# Miscellaneous
+﻿# ═══════════════════════════════════════════════════════════════
+#  SECURE FASHION — LUNA
+#  .gitignore — "Ton style, ta signature… mais pas tes secrets."
+# ═══════════════════════════════════════════════════════════════
+#
+#  Ce fichier protège ton dépôt contre :
+#    • les artefacts de build Flutter / Dart
+#    • les secrets Android (keystore, key.properties)
+#    • les données du backend PHP (products_lab)
+#    • les fichiers IDE et OS
+#    • les certificats et clés privées
+#
+#  ⚠️  Rappel : assets/cert.pem est référencé dans pubspec.yaml
+#      → il DOIT être versionné (certificat serveur public).
+#      S'il contient une clé privée, retire-le de pubspec.yaml
+#      et décommente la règle "*.pem" plus bas.
+# ═══════════════════════════════════════════════════════════════
+
+
+# ───────────────────────────────────────────────────────────────
+#  1. 🧹  Divers / OS / Éditeurs
+# ───────────────────────────────────────────────────────────────
 *.class
 *.log
 *.pyc
@@ -12,18 +33,20 @@
 .swiftpm/
 migrate_working_dir/
 
-# IntelliJ related
+
+# ───────────────────────────────────────────────────────────────
+#  2. 🧠  IDE (IntelliJ / Android Studio / VS Code)
+# ───────────────────────────────────────────────────────────────
 *.iml
 *.ipr
 *.iws
 .idea/
+# .vscode/          # ← décommente si tu veux versionner tes launch configs
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
 
-# Flutter/Dart/Pub related
+# ───────────────────────────────────────────────────────────────
+#  3. 🐦  Flutter / Dart — build & cache
+# ───────────────────────────────────────────────────────────────
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
@@ -32,17 +55,104 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
-
-# Symbolication related
 app.*.symbols
-
-# Obfuscation related
 app.*.map.json
+.widget_preview/
 
-# Android Studio will place build artifacts here
+
+# ───────────────────────────────────────────────────────────────
+#  4. 🤖  Android — build & SIGNATURE (ne jamais versionner)
+# ───────────────────────────────────────────────────────────────
 /android/app/debug
 /android/app/profile
 /android/app/release
+.android/
+.gradle/
 
-# Widget Preview related
-.widget_preview/
+# Signature release : à garder SECRÈTE
+android/key.properties
+android/app/upload-keystore.jks
+android/app/*.jks
+android/app/*.keystore
+*.jks
+*.keystore
+
+
+# ───────────────────────────────────────────────────────────────
+#  5. 🍎  iOS / macOS / Linux / Windows — artefacts éphémères
+# ───────────────────────────────────────────────────────────────
+ios/Flutter/ephemeral/
+ios/Pods/
+ios/.symlinks/
+macos/Flutter/ephemeral/
+macos/Pods/
+linux/flutter/ephemeral/
+windows/flutter/ephemeral/
+*.podspec.lock
+
+
+# ───────────────────────────────────────────────────────────────
+#  6. 🐘  Backend PHP — products_lab/ (secrets & logs)
+# ───────────────────────────────────────────────────────────────
+products_lab/.env
+products_lab/.env.*
+products_lab/config.local.php
+products_lab/*.log
+products_lab/vendor/
+products_lab/.htaccess.local
+
+
+# ───────────────────────────────────────────────────────────────
+#  7. 🔐  Secrets, certificats, clés privées
+# ───────────────────────────────────────────────────────────────
+# ⚠️  assets/cert.pem est un certificat SERVEUR public (BEGIN CERTIFICATE)
+#     → il reste versionné (référencé dans pubspec.yaml).
+#     S'il s'agit d'une clé PRIVÉE (BEGIN PRIVATE KEY), décommente :
+# *.pem
+# *.key
+# *.p12
+# *.pfx
+# !assets/cert.pem
+
+.env
+.env.*
+*.local
+secrets/
+*.secret
+
+
+# ───────────────────────────────────────────────────────────────
+#  8. 🧪  Tests & couverture
+# ───────────────────────────────────────────────────────────────
+/test/.test_coverage.dart
+coverage/
+lcov.info
+
+
+# ───────────────────────────────────────────────────────────────
+#  9. 🗃️  Base de données locale (SQLite) — jamais versionnée
+# ───────────────────────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+
+# ───────────────────────────────────────────────────────────────
+#  10. 📦  Divers projets
+# ───────────────────────────────────────────────────────────────
+*.tmp
+*.bak
+*.orig
+*.rej
+Thumbs.db
+Desktop.ini
+
+
+# ═══════════════════════════════════════════════════════════════
+#  🛡️  "La sécurité, c'est comme la mode :
+#       ce qui est invisible doit être irréprochable."
+#                              — Secure Fashion — LUNA
+# ═══════════════════════════════════════════════════════════════
