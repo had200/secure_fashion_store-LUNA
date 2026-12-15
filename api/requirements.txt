@@ -1,0 +1,5 @@
+fastapi
+uvicorn[standard]
+PyMySQL
+PyJWT
+pwdlib[argon2]
